@@ -3,19 +3,12 @@
 
 name: Deploy docs site (VitePress)
 
+# 【本地定制】移除 push 触发，仅保留手动触发（workflow_dispatch）。
+# 原因：本 fork 是公开仓库，原先 push 到 main 且 docs/** 变动时，会把整个
+# docs/ 构建并发布到公开文档站 notionnext-docs.pages.dev —— 任何放进 docs/
+# 的私人配置都会泄露。需要更新文档站时，到 Actions 页手动运行即可。
+# 注意：合并上游时若此文件被改回带 push 触发，需重新移除。
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'docs/**'
-      - '.vitepress/**'
-      - 'README.md'
-      - 'functions/**'
-      - 'scripts/generate-theme-user-docs.mjs'
-      - 'package.json'
-      - 'yarn.lock'
-      - '.github/workflows/deploy-docs-site.yml'
   workflow_dispatch:
 
 concurrency:
