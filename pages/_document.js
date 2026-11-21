@@ -47,8 +47,16 @@ class MyDocument extends Document {
     return (
       <Html lang={BLOG.LANG}>
         <Head>
-          <link rel='preconnect' href='https://images.unsplash.com' />
-          <link rel='dns-prefetch' href='//images.unsplash.com' />
+          {/* 图片域名预连接：站内图片主体已在自家图床（SELF_IMAGE_HOSTS），
+              原来指向 images.unsplash.com 的预连接已经没有流量经过，纯属浪费一次握手 */}
+          {BLOG.SELF_IMAGE_HOSTS &&
+            BLOG.SELF_IMAGE_HOSTS.split(',')
+              .map(host => host.trim())
+              .filter(Boolean)
+              .slice(0, 1)
+              .map(host => (
+                <link key={host} rel='preconnect' href={`https://${host}`} />
+              ))}
 
           {/* 预加载字体 */}
           {BLOG.FONT_AWESOME && (
