@@ -1,0 +1,5 @@
+# 订阅入口统一：旧 Netlify 上的 /feed 308 在 CF Pages 上不生效，这里补 301
+/feed    /rss/feed.xml  301
+/feed/   /rss/feed.xml  301
+/rss     /rss/feed.xml  301
+/rss/    /rss/feed.xml  301
